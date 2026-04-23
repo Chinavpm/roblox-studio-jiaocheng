@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox Studio 新人入门完全指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.8;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 3px solid #0099ff;
+            margin-bottom: 40px;
+        }
+        h1 {
+            color: #0099ff;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        h2 {
+            color: #007acc;
+            font-size: 1.8rem;
+            margin: 30px 0 15px;
+            padding-left: 10px;
+            border-left: 4px solid #0099ff;
+        }
+        h3 {
+            color: #0066cc;
+            font-size: 1.4rem;
+            margin: 20px 0 10px;
+        }
+        .container {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        p {
+            margin: 10px 0;
+            font-size: 1.05rem;
+        }
+        ul, ol {
+            margin: 10px 0 10px 30px;
+            font-size: 1.05rem;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .tip {
+            background: #e6f7ff;
+            border-left: 4px solid #1890ff;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        .warning {
+            background: #fff2e6;
+            border-left: 4px solid #ff9900;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        .btn {
+            display: inline-block;
+            background: #0099ff;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            margin: 10px 0;
+        }
+        .btn:hover {
+            background: #007acc;
+        }
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            color: #666;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Roblox Studio 新人入门指南</h1>
+        <p>零基础快速上手，打造你的第一个Roblox游戏！</p>
+    </header>
+
+    <div class="container">
+        <!-- 第一步：下载与安装 -->
+        <h2>一、下载并安装 Roblox Studio</h2>
+        <p>Roblox Studio 为免费工具，仅支持 Windows/macOS 系统，需先拥有 Roblox 账号。</p>
+        <ol>
+            <li>打开<a href="https://www.roblox.com/" target="_blank" class="btn">Roblox 官网</a>，登录/注册你的账号（建议用邮箱注册，避免账号丢失）；</li>
+            <li>登录后，点击官网右上角「创建」按钮，系统会自动检测并提示下载 Roblox Studio；</li>
+            <li>下载完成后，双击安装包，全程默认下一步即可（无需手动配置路径）；</li>
+            <li>安装完成后，桌面会生成快捷方式，双击打开即可进入编辑器。</li>
+        </ol>
+        <div class="tip">
+            提示：首次打开可能会加载组件，耐心等待即可；若打开失败，检查网络并重启电脑，或更新系统显卡驱动。
+        </div>
+
+        <!-- 第二步：熟悉界面布局 -->
+        <h2>二、核心界面布局（新手必认）</h2>
+        <p>Roblox Studio 界面分为 6 大核心区域，记住位置即可快速操作，无需死记功能：</p>
+        <ul>
+            <li><strong>菜单栏（顶部）</strong>：文件、编辑、视图、游戏等核心功能，新手常用「文件-新建」创建项目；</li>
+            <li><strong>工具栏（菜单栏下）</strong>：选择、移动、缩放、旋转等基础操作按钮（最常用前4个）；</li>
+            <li><strong>资源管理器（右侧）</strong>：游戏所有对象（地图、模型、脚本）的层级列表，核心操作区；</li>
+            <li><strong>属性面板（资源管理器右侧）</strong>：修改选中对象的参数（如大小、颜色、位置）；</li>
+            <li><strong>工作区（中间）</strong>：游戏可视化编辑区域，拖拽、摆放模型的地方；</li>
+            <li><strong>输出面板（底部）</strong>：显示脚本错误、运行日志，新手写代码必看！</li>
+        </ul>
+        <div class="tip">
+            提示：若不小心关闭了某个面板，可通过「视图」菜单栏找回（如「视图-资源管理器」）。
+        </div>
+
+        <!-- 第三步：创建第一个项目 -->
+        <h2>三、新手实操：创建你的第一个空白游戏</h2>
+        <h3>3.1 新建空白项目</h3>
+        <ol>
+            <li>打开 Roblox Studio，点击启动页「Baseplate」（空白底板），创建新项目；</li>
+            <li>系统会自动生成一个白色底板（工作区），这是游戏的基础地图；</li>
+            <li>按 <strong>Ctrl+S</strong> 保存项目，命名为「MyFirstGame」，选择保存路径（建议单独建一个Roblox文件夹）。</li>
+        </ol>
+
+        <h3>3.2 简单编辑：添加模型与修改属性</h3>
+        <ol>
+            <li>点击顶部「模型」菜单栏，选择「插入模型」，或直接在工作区右键「插入对象」；</li>
+            <li>新手推荐先插入「Part」（基础零件），工作区会出现一个白色正方体；</li>
+            <li>选中这个正方体，在右侧「属性面板」中修改：
+                <ul>
+                    <li>Size（大小）：改为 (5,2,5)（长、高、宽）；</li>
+                    <li>BrickColor（颜色）：选择红色（Red）；</li>
+                    <li>Position（位置）：改为 (0,1,0)（让零件放在底板正中央）；</li>
+                </ul>
+            </li>
+            <li>用工具栏的「移动」「旋转」按钮，拖拽零件调整位置，熟悉操作。</li>
+        </ol>
+
+        <h3>3.3 测试游戏</h3>
+        <p>按键盘 <strong>F5</strong> 快速测试游戏，或点击顶部「游戏-开始游戏」，进入游戏视角查看效果；</p>
+        <p>按 <strong>F8</strong> 退出测试模式，返回编辑界面继续修改。</p>
+        <div class="warning">
+            注意：测试时不要随意删除底板（Baseplate），否则游戏会出现“掉下去”的情况！
+        </div>
+
+        <!-- 第四步：新手常用基础功能 -->
+        <h2>四、新手高频使用功能（必学）</h2>
+        <ul>
+            <li><strong>插入模型</strong>：「模型-插入模型」，可插入Roblox官方模型库（如树木、房子、道具），无需自己画；</li>
+            <li><strong>复制对象</strong>：选中对象后按 <strong>Ctrl+C</strong> 复制，<strong>Ctrl+V</strong> 粘贴，高效摆放多个相同模型；</li>
+            <li><strong>对齐对象</strong>：选中多个对象，点击「模型-对齐」，可快速让模型水平/垂直对齐；</li>
+            <li><strong>缩放地图</strong>：在工作区滚动鼠标滚轮，缩放视图；按住鼠标右键拖拽，旋转视图；</li>
+            <li><strong>保存与发布</strong>：Ctrl+S 本地保存，「文件-发布到Roblox」可将游戏发布到Roblox平台，让其他人玩。</li>
+        </ul>
+
+        <!-- 第五步：脚本入门（新手基础） -->
+        <h2>五、脚本入门：让游戏动起来（Lua语言）</h2>
+        <p>Roblox 游戏的交互逻辑由 <strong>Lua</strong> 语言编写，新手从「基础脚本」开始，无需先学复杂语法。</p>
+        <h3>5.1 插入第一个脚本</h3>
+        <ol>
+            <li>在右侧「资源管理器」中，右键「Workspace」（工作区），选择「插入对象-脚本」（Script）；</li>
+            <li>将脚本命名为「HelloWorld」，双击打开脚本编辑器；</li>
+            <li>删除默认代码，输入：<code>print("我的第一个Roblox脚本！")</code>；</li>
+            <li>按 Ctrl+S 保存脚本，按 F5 测试游戏，底部「输出面板」会显示这句话，代表脚本运行成功！</li>
+        </ol>
+
+        <h3>5.2 新手简单脚本：让零件变色</h3>
+        <ol>
+            <li>在工作区创建一个Part，命名为「ColorPart」；</li>
+            <li>右键这个Part，插入「脚本」（Script），双击打开；</li>
+            <li>输入以下代码，保存后测试游戏，零件会每隔1秒随机变色：
+                <pre>local part = script.Parent -- 获取脚本所在的零件
+while true do
+    part.BrickColor = BrickColor.Random() -- 随机颜色
+    wait(1) -- 等待1秒
+end</pre>
+            </li>
+        </ol>
+        <div class="tip">
+            提示：脚本分为「Script」（服务端，游戏后台运行）和「LocalScript」（客户端，玩家本地运行），新手先学Script即可。
+        </div>
+
+        <!-- 第六步：新手避坑指南 -->
+        <h2>六、新手常见错误与避坑技巧</h2>
+        <div class="warning">
+            <strong>高频坑1</strong>：脚本命名为中文/特殊符号，导致运行失败→脚本名必须为英文/数字，无空格；
+        </div>
+        <div class="warning">
+            <strong>高频坑2</strong>：修改了零件的Position后，零件消失→检查Position的数值，不要设置过大（如10000），否则会超出视图；
+        </div>
+        <div class="warning">
+            <strong>高频坑3</strong>：插入LocalScript到工作区，脚本不运行→LocalScript只能放在「StarterPlayerScripts」「StarterGui」等客户端目录；
+        </div>
+        <div class="warning">
+            <strong>高频坑4</strong>：忘记保存项目，关闭Studio后内容丢失→养成随时按Ctrl+S的习惯，本地保存更安全；
+        </div>
+        <div class="warning">
+            <strong>高频坑5</strong>：直接删除资源管理器中的「Workspace」「StarterPlayer」→这些是游戏核心目录，删除会导致游戏崩溃！
+        </div>
+
+        <!-- 第七步：新手学习资源 -->
+        <h2>七、免费学习资源（新手必看）</h2>
+        <ul>
+            <li><strong>Roblox 官方教程</strong>：<a href="https://developer.roblox.com/zh-cn/tutorials" target="_blank" class="btn">点击进入</a>，全中文化，从基础到进阶全覆盖；</li>
+            <li><strong>Roblox 模型库</strong>：<a href="https://www.roblox.com/library" target="_blank" class="btn">官方模型库</a>，免费下载各种模型、地图、脚本，直接插入使用；</li>
+            <li><strong>Lua 基础语法</strong>：Roblox Lua 是简化版，学基础语法即可，推荐菜鸟教程Lua板块；</li>
+            <li><strong>B站教程</strong>：搜索「Roblox Studio 新手教程」，有大量中文视频，适合零基础观看。</li>
+        </ul>
+    </div>
+
+    <footer>
+        <p>Roblox Studio 新人指南 | 零基础快速上手 &copy; 2025</p>
+        <p>提示：遇到问题可在Roblox开发者社区提问，或查看官方文档！</p>
+    </footer>
+</body>
+</html>
